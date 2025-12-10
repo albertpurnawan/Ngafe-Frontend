@@ -47,13 +47,198 @@ class DetailPageTabContainerScreenState
       builder: (context, state) {
         return SafeArea(
           child: Scaffold(
-            backgroundColor: theme.colorScheme.onPrimaryContainer,
-            body: SizedBox(
-              width: double.maxFinite,
+            backgroundColor: theme.colorScheme.background,
+            appBar: AppBar(
+              elevation: 0,
+              backgroundColor: theme.colorScheme.background,
+              leading: IconButton(
+                icon: Icon(Icons.arrow_back_ios_new_rounded, color: theme.colorScheme.primary),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+              title: Text(
+                'Nama Cafe', // TODO: Ganti dengan nama cafe dari model
+                style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              centerTitle: true,
+              actions: [
+                IconButton(
+                  icon: Icon(Icons.favorite_border, color: theme.colorScheme.primary),
+                  onPressed: () {},
+                ),
+                IconButton(
+                  icon: Icon(Icons.share_outlined, color: theme.colorScheme.primary),
+                  onPressed: () {},
+                ),
+                SizedBox(width: 8.h),
+              ],
+            ),
+            body: SingleChildScrollView(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildMainStack(context),
-                  _buildDetailScrollView(context),
+                  // Header Gambar Cafe
+                  Container(
+                    width: double.infinity,
+                    height: 220.v,
+                    margin: EdgeInsets.symmetric(horizontal: 16.h, vertical: 16.v),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24.h),
+                      boxShadow: [
+                        BoxShadow(
+                          color: theme.colorScheme.onBackground.withOpacity(0.08),
+                          blurRadius: 16,
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(24.h),
+                          child: CustomImageView(
+                            imagePath: '', // TODO: Ganti dengan image cafe dari model
+                            width: double.infinity,
+                            height: 220.v,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Positioned(
+                          left: 8.h,
+                          top: 0,
+                          bottom: 0,
+                          child: Center(
+                            child: GestureDetector(
+                              onTap: () {}, // TODO: Navigasi gambar sebelumnya
+                              child: CircleAvatar(
+                                backgroundColor: theme.colorScheme.surface.withOpacity(0.7),
+                                child: Icon(Icons.chevron_left, color: theme.colorScheme.primary),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          right: 8.h,
+                          top: 0,
+                          bottom: 0,
+                          child: Center(
+                            child: GestureDetector(
+                              onTap: () {}, // TODO: Navigasi gambar berikutnya
+                              child: CircleAvatar(
+                                backgroundColor: theme.colorScheme.surface.withOpacity(0.7),
+                                child: Icon(Icons.chevron_right, color: theme.colorScheme.primary),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Info Cafe
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Nama Cafe', // TODO: Ganti dengan nama cafe dari model
+                          style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        SizedBox(height: 8.v),
+                        Row(
+                          children: [
+                            Icon(Icons.star, color: Colors.amber, size: 20),
+                            SizedBox(width: 4.h),
+                            Text('4.8', style: theme.textTheme.bodyLarge),
+                            SizedBox(width: 12.h),
+                            Icon(Icons.location_on_outlined, color: theme.colorScheme.primary, size: 20),
+                            SizedBox(width: 4.h),
+                            Text('Jakarta', style: theme.textTheme.bodyLarge),
+                          ],
+                        ),
+                        SizedBox(height: 8.v),
+                        Text('Cafe • Wifi • Outdoor', style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onBackground.withOpacity(0.7))),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 16.v),
+                  // TabBar
+                  DefaultTabController(
+                    length: 2,
+                    child: Column(
+                      children: [
+                        TabBar(
+                          indicatorColor: theme.colorScheme.primary,
+                          labelColor: theme.colorScheme.primary,
+                          unselectedLabelColor: theme.colorScheme.onBackground.withOpacity(0.5),
+                          tabs: [
+                            Tab(text: 'Detail'),
+                            Tab(text: 'Ulasan'),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 400.v,
+                          child: TabBarView(
+                            children: [
+                              // Tab Detail
+                              Padding(
+                                padding: EdgeInsets.all(20.h),
+                                child: Text(
+                                  'Deskripsi cafe, fasilitas, jam buka, dsb. (Improvisasi jika data belum ada)',
+                                  style: theme.textTheme.bodyLarge,
+                                ),
+                              ),
+                              // Tab Ulasan
+                              Padding(
+                                padding: EdgeInsets.all(20.h),
+                                child: ListView.separated(
+                                  itemCount: 3, // TODO: Ganti dengan jumlah review
+                                  separatorBuilder: (_, __) => SizedBox(height: 16.v),
+                                  itemBuilder: (context, index) {
+                                    return Container(
+                                      padding: EdgeInsets.all(16.h),
+                                      decoration: BoxDecoration(
+                                        color: theme.colorScheme.surface,
+                                        borderRadius: BorderRadius.circular(16.h),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: theme.colorScheme.onBackground.withOpacity(0.04),
+                                            blurRadius: 8,
+                                            offset: Offset(0, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              CircleAvatar(
+                                                backgroundColor: theme.colorScheme.primary.withOpacity(0.2),
+                                                child: Icon(Icons.person, color: theme.colorScheme.primary),
+                                              ),
+                                              SizedBox(width: 12.h),
+                                              Text('Nama User', style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
+                                              Spacer(),
+                                              Icon(Icons.star, color: Colors.amber, size: 18),
+                                              SizedBox(width: 2.h),
+                                              Text('5.0', style: theme.textTheme.bodyMedium),
+                                            ],
+                                          ),
+                                          SizedBox(height: 8.v),
+                                          Text('Komentar user tentang cafe ini. (Improvisasi jika data belum ada)', style: theme.textTheme.bodyMedium),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 24.v),
                 ],
               ),
             ),
@@ -78,7 +263,7 @@ class DetailPageTabContainerScreenState
               height: 360.adaptSize,
               width: double.maxFinite,
               decoration: BoxDecoration(
-                color: appTheme.blueGray100,
+                color: theme.colorScheme.secondaryContainer,
               ),
             ),
           ),

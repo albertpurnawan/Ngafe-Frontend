@@ -36,7 +36,7 @@ class RegisterPageScreen extends StatelessWidget {
                 width: SizeUtils.width,
                 height: SizeUtils.height,
                 decoration: BoxDecoration(
-                    color: appTheme.whiteA700,
+                    color: theme.colorScheme.background,
                     image: DecorationImage(
                         image: AssetImage(ImageConstant.imgSplashPage),
                         fit: BoxFit.cover)),

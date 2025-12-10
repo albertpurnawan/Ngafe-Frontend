@@ -18,66 +18,210 @@ class LoginPageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-        child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            body: SizedBox(
-                width: double.maxFinite,
-                child: SingleChildScrollView(
-                    child: SizedBox(
-                        height: 1080.v,
-                        width: double.maxFinite,
-                        child:
-                            Stack(alignment: Alignment.bottomCenter, children: [
-                          Align(
-                              alignment: Alignment.centerLeft,
-                              child: Container(
-                                  height: 1080.v,
-                                  width: 1108.h,
-                                  decoration: BoxDecoration(
-                                      image: DecorationImage(
-                                          image: AssetImage(
-                                              ImageConstant.imgSplashbg1),
-                                          fit: BoxFit.cover)))),
-                          Align(
-                              alignment: Alignment.bottomCenter,
-                              child: Container(
-                                  height: 750.v,
-                                  width: double.maxFinite,
-                                  margin: EdgeInsets.only(bottom: 73.v),
-                                  decoration: BoxDecoration(
-                                      color: appTheme.whiteA700,
-                                      borderRadius:
-                                          BorderRadius.circular(40.h)))),
-                          _buildLoginForm(context),
-                          Align(
-                              alignment: Alignment.bottomCenter,
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        body: Container(
+          width: double.maxFinite,
+          height: SizeUtils.height,
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(ImageConstant.imgSplashbg1),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: Center(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.h, vertical: 24.v),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    "msg_selamat_datang_kembali".tr,
+                    style: theme.textTheme.headlineSmall,
+                  ),
+                  SizedBox(height: 8.v),
+                  Text(
+                    "msg_ayo_mulai_pencarian".tr,
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  SizedBox(height: 32.v),
+                  Container(
+                    padding: EdgeInsets.all(24.h),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.background.withOpacity(0.95),
+                      borderRadius: BorderRadius.circular(24.h),
+                      boxShadow: [
+                        BoxShadow(
+                          color: theme.colorScheme.onBackground.withOpacity(0.08),
+                          blurRadius: 16,
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        BlocSelector<LoginPageBloc, LoginPageState, TextEditingController?>(
+                          selector: (state) => state.editTextController,
+                          builder: (context, editTextController) {
+                            return CustomTextFormField(
+                              controller: editTextController,
+                              hintText: "lbl_email".tr,
+                            );
+                          },
+                        ),
+                        SizedBox(height: 16.v),
+                        BlocSelector<LoginPageBloc, LoginPageState, TextEditingController?>(
+                          selector: (state) => state.editTextController1,
+                          builder: (context, editTextController1) {
+                            return CustomTextFormField(
+                              controller: editTextController1,
+                              hintText: "lbl_password".tr,
+                              obscureText: true,
+                              textInputAction: TextInputAction.done,
+                            );
+                          },
+                        ),
+                        SizedBox(height: 8.v),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            GestureDetector(
+                              onTap: () => onTapTxtLupaPassword(context),
+                              child: Text(
+                                "lbl_lupa_password".tr,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.primary,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 24.v),
+                        SizedBox(
+                          height: 48.v,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: theme.colorScheme.primary,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16.h),
+                              ),
+                            ),
+                            onPressed: () => onTapView(context),
+                            child: Text(
+                              "lbl_masuk".tr,
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                color: theme.colorScheme.onPrimary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 20.v),
+                        Row(
+                          children: [
+                            Expanded(child: Divider()),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 8.h),
+                              child: Text(
+                                "atau masuk dengan".tr,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            Expanded(child: Divider()),
+                          ],
+                        ),
+                        SizedBox(height: 16.v),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _buildSocialIcon(ImageConstant.imgGoogleLogo982551x50),
+                            SizedBox(width: 16.h),
+                            _buildSocialIcon(ImageConstant.imgLogoFacebookpng3220260x60),
+                            SizedBox(width: 16.h),
+                            _buildSocialIcon(ImageConstant.img512x512Logo2716072x72),
+                          ],
+                        ),
+                        SizedBox(height: 16.v),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "msg_belum_punya_akun".tr,
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                            GestureDetector(
+                              onTap: () => onTapTxtDaftarDisini(context),
                               child: Padding(
-                                  padding: EdgeInsets.only(
-                                      left: 31.h, right: 31.h, bottom: 148.v),
-                                  child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        _buildWelcomeBackSection(context),
-                                        SizedBox(height: 52.v),
-                                        RichText(
-                                            text: TextSpan(children: [
-                                              TextSpan(
-                                                  text: "lbl_copyright".tr,
-                                                  style: theme
-                                                      .textTheme.bodySmall),
-                                              TextSpan(
-                                                  text: "lbl_copyright".tr,
-                                                  style: CustomTextStyles
-                                                      .bodySmallFontAwesome5Free),
-                                              TextSpan(
-                                                  text:
-                                                      "msg_jonathan_albert".tr,
-                                                  style:
-                                                      theme.textTheme.bodySmall)
-                                            ]),
-                                            textAlign: TextAlign.left)
-                                      ])))
-                        ]))))));
+                                padding: EdgeInsets.only(left: 4.h),
+                                child: Text(
+                                  "lbl_daftar_disini".tr,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: theme.colorScheme.primary,
+                                    fontWeight: FontWeight.bold,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 32.v),
+                  RichText(
+                    text: TextSpan(children: [
+                      TextSpan(
+                        text: "lbl_copyright".tr,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      TextSpan(
+                        text: "lbl_copyright".tr,
+                        style: CustomTextStyles.bodySmallFontAwesome5Free,
+                      ),
+                      TextSpan(
+                        text: "msg_jonathan_albert".tr,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ]),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSocialIcon(String asset) {
+    return Container(
+      width: 48.h,
+      height: 48.h,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: theme.colorScheme.surface,
+        boxShadow: [
+          BoxShadow(
+            color: theme.colorScheme.onBackground.withOpacity(0.06),
+            blurRadius: 8,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Center(
+        child: Image.asset(
+          asset,
+          width: 28.h,
+          height: 28.h,
+          fit: BoxFit.contain,
+        ),
+      ),
+    );
   }
 
   /// Section Widget

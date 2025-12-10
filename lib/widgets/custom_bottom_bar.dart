@@ -36,10 +36,10 @@ class CustomBottomBarState extends State<CustomBottomBar> {
     return Container(
       height: 74.v,
       decoration: BoxDecoration(
-        color: appTheme.whiteA700,
+        color: theme.colorScheme.background,
       ),
       child: BottomNavigationBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: theme.colorScheme.background,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         selectedFontSize: 0,
@@ -77,7 +77,7 @@ class CustomBottomBarState extends State<CustomBottomBar> {
                     imagePath: bottomMenuList[index].activeIcon,
                     height: 37.v,
                     width: 36.h,
-                    color: appTheme.whiteA700,
+                    color: theme.colorScheme.onPrimary,
                     alignment: Alignment.center,
                     margin: EdgeInsets.fromLTRB(11.h, 11.v, 12.h, 10.v),
                   ),
@@ -121,7 +121,7 @@ class DefaultWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: theme.colorScheme.background,
       padding: EdgeInsets.all(10),
       child: Center(
         child: Column(
@@ -130,9 +130,7 @@ class DefaultWidget extends StatelessWidget {
           children: [
             Text(
               'Please replace the respective Widget here',
-              style: TextStyle(
-                fontSize: 18,
-              ),
+              style: theme.textTheme.bodyLarge,
             ),
           ],
         ),

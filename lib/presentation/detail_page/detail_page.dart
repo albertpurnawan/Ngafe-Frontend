@@ -73,7 +73,7 @@ class DetailPageState extends State<DetailPage>
                           height: 50.adaptSize,
                           width: 50.adaptSize,
                           decoration: BoxDecoration(
-                              color: appTheme.blueGray100,
+                              color: theme.colorScheme.secondaryContainer,
                               borderRadius: BorderRadius.circular(25.h))),
                       Padding(
                           padding: EdgeInsets.only(left: 18.h, top: 6.v),
@@ -113,7 +113,7 @@ class DetailPageState extends State<DetailPage>
                           height: 50.adaptSize,
                           width: 50.adaptSize,
                           decoration: BoxDecoration(
-                              color: appTheme.blueGray100,
+                              color: theme.colorScheme.secondaryContainer,
                               borderRadius: BorderRadius.circular(25.h))),
                       Padding(
                           padding: EdgeInsets.only(left: 18.h, top: 6.v),
@@ -149,7 +149,7 @@ class DetailPageState extends State<DetailPage>
                   height: 50.adaptSize,
                   width: 50.adaptSize,
                   decoration: BoxDecoration(
-                      color: appTheme.blueGray100,
+                      color: theme.colorScheme.secondaryContainer,
                       borderRadius: BorderRadius.circular(25.h))),
               Padding(
                   padding: EdgeInsets.only(left: 18.h, top: 6.v),
@@ -202,7 +202,7 @@ class DetailPageState extends State<DetailPage>
                                             width: 60.h,
                                             decoration: BoxDecoration(
                                                 color:
-                                                    theme.colorScheme.primary,
+                                                    theme.colorScheme.secondary,
                                                 borderRadius:
                                                     BorderRadius.circular(
                                                         30.h))))),
@@ -239,13 +239,13 @@ class DetailPageState extends State<DetailPage>
                     height: 1.v,
                     width: 147.h,
                     margin: EdgeInsets.only(right: 5.h),
-                    decoration: BoxDecoration(color: appTheme.yellow500))),
+                    decoration: BoxDecoration(color: theme.colorScheme.secondary))),
             SizedBox(height: 148.v),
             Container(
                 height: 1.v,
                 width: 147.h,
                 margin: EdgeInsets.only(left: 4.h),
-                decoration: BoxDecoration(color: appTheme.red400)),
+                decoration: BoxDecoration(color: theme.colorScheme.error)),
             SizedBox(height: 163.v),
             Padding(
                 padding: EdgeInsets.only(left: 43.h),

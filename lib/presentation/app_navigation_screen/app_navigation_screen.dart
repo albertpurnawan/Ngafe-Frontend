@@ -25,7 +25,7 @@ class AppNavigationScreen extends StatelessWidget {
       builder: (context, state) {
         return SafeArea(
           child: Scaffold(
-            backgroundColor: Color(0XFFFFFFFF),
+            backgroundColor: theme.colorScheme.background,
             body: SizedBox(
               width: 375.h,
               child: Column(
@@ -35,7 +35,7 @@ class AppNavigationScreen extends StatelessWidget {
                     child: SingleChildScrollView(
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Color(0XFFFFFFFF),
+                          color: theme.colorScheme.background,
                         ),
                         child: Column(
                           children: [
@@ -147,7 +147,7 @@ class AppNavigationScreen extends StatelessWidget {
   Widget _buildAppNavigation(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Color(0XFFFFFFFF),
+        color: theme.colorScheme.background,
       ),
       child: Column(
         children: [
@@ -159,12 +159,7 @@ class AppNavigationScreen extends StatelessWidget {
               child: Text(
                 "App Navigation".tr,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0XFF000000),
-                  fontSize: 20.fSize,
-                  fontFamily: 'Roboto',
-                  fontWeight: FontWeight.w400,
-                ),
+                style: theme.textTheme.titleLarge,
               ),
             ),
           ),
@@ -177,12 +172,7 @@ class AppNavigationScreen extends StatelessWidget {
                 "Check your app's UI from the below demo screens of your app."
                     .tr,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0XFF888888),
-                  fontSize: 16.fSize,
-                  fontFamily: 'Roboto',
-                  fontWeight: FontWeight.w400,
-                ),
+                style: theme.textTheme.bodyMedium,
               ),
             ),
           ),
@@ -190,7 +180,7 @@ class AppNavigationScreen extends StatelessWidget {
           Divider(
             height: 1.v,
             thickness: 1.v,
-            color: Color(0XFF000000),
+            color: theme.colorScheme.onBackground,
           ),
         ],
       ),
@@ -209,7 +199,7 @@ class AppNavigationScreen extends StatelessWidget {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: Color(0XFFFFFFFF),
+          color: theme.colorScheme.background,
         ),
         child: Column(
           children: [
@@ -221,12 +211,7 @@ class AppNavigationScreen extends StatelessWidget {
                 child: Text(
                   screenTitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Color(0XFF000000),
-                    fontSize: 20.fSize,
-                    fontFamily: 'Roboto',
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: theme.textTheme.titleLarge,
                 ),
               ),
             ),
@@ -235,7 +220,7 @@ class AppNavigationScreen extends StatelessWidget {
             Divider(
               height: 1.v,
               thickness: 1.v,
-              color: Color(0XFF888888),
+              color: theme.colorScheme.onBackground.withOpacity(0.5),
             ),
           ],
         ),

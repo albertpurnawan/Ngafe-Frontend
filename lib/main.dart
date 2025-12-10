@@ -29,8 +29,10 @@ class MyApp extends StatelessWidget {
           ),
           child: BlocBuilder<ThemeBloc, ThemeState>(
             builder: (context, state) {
+              final themeHelper = ThemeHelper();
+              themeHelper.appTheme = state.themeType;
               return MaterialApp(
-                theme: theme,
+                theme: themeHelper.themeData(),
                 title: 'ngafe',
                 navigatorKey: NavigatorService.navigatorKey,
                 debugShowCheckedModeBanner: false,

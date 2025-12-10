@@ -27,135 +27,141 @@ class HomePageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-        child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            appBar: _buildAppBar(context),
-            body: SizedBox(
-                width: double.maxFinite,
-                child: Column(children: [
-                  SizedBox(height: 19.v),
-                  Expanded(
-                      child: SingleChildScrollView(
-                          child: Container(
-                              height: 725.v,
-                              width: 339.h,
-                              margin: EdgeInsets.only(left: 21.h),
-                              child: Stack(
-                                  alignment: Alignment.bottomLeft,
-                                  children: [
-                                    Align(
-                                        alignment: Alignment.center,
-                                        child: Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Padding(
-                                                  padding: EdgeInsets.only(
-                                                      right: 15.h),
-                                                  child: BlocSelector<
-                                                          HomePageBloc,
-                                                          HomePageState,
-                                                          TextEditingController?>(
-                                                      selector: (state) => state
-                                                          .searchController,
-                                                      builder: (context,
-                                                          searchController) {
-                                                        return CustomSearchView(
-                                                            controller:
-                                                                searchController,
-                                                            hintText:
-                                                                "lbl_pencarian"
-                                                                    .tr,
-                                                            contentPadding:
-                                                                EdgeInsets.symmetric(
-                                                                    horizontal:
-                                                                        20.h,
-                                                                    vertical:
-                                                                        10.v));
-                                                      })),
-                                              SizedBox(height: 27.v),
-                                              Text("msg_terakhir_dilihat".tr,
-                                                  style: theme
-                                                      .textTheme.headlineSmall),
-                                              SizedBox(height: 16.v),
-                                              _buildRecentOrders(context),
-                                              SizedBox(height: 11.v),
-                                              _buildUserProfile(context)
-                                            ])),
-                                    Align(
-                                        alignment: Alignment.bottomLeft,
-                                        child: Padding(
-                                            padding: EdgeInsets.fromLTRB(
-                                                24.h, 651.v, 43.h, 15.v),
-                                            child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  GestureDetector(
-                                                      onTap: () {
-                                                        onTapTxtHeart(context);
-                                                      },
-                                                      child: Padding(
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                  top: 11.v,
-                                                                  bottom: 10.v),
-                                                          child: Text(
-                                                              "lbl_heart".tr,
-                                                              style: theme
-                                                                  .textTheme
-                                                                  .headlineLarge))),
-                                                  SizedBox(
-                                                      height: 59.v,
-                                                      width: 60.h,
-                                                      child: Stack(
-                                                          alignment:
-                                                              Alignment.center,
-                                                          children: [
-                                                            Align(
-                                                                alignment:
-                                                                    Alignment
-                                                                        .center,
-                                                                child: Container(
-                                                                    height:
-                                                                        59.v,
-                                                                    width: 60.h,
-                                                                    decoration: BoxDecoration(
-                                                                        color: theme
-                                                                            .colorScheme
-                                                                            .primary,
-                                                                        borderRadius:
-                                                                            BorderRadius.circular(30.h)))),
-                                                            Align(
-                                                                alignment:
-                                                                    Alignment
-                                                                        .center,
-                                                                child: Text(
-                                                                    "lbl_home"
-                                                                        .tr,
-                                                                    style: CustomTextStyles
-                                                                        .headlineLargeWhiteA700))
-                                                          ])),
-                                                  GestureDetector(
-                                                      onTap: () {
-                                                        onTapTxtStar(context);
-                                                      },
-                                                      child: Padding(
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                  top: 11.v,
-                                                                  bottom: 10.v),
-                                                          child: Text(
-                                                              "lbl_star".tr,
-                                                              style: theme
-                                                                  .textTheme
-                                                                  .headlineLarge)))
-                                                ])))
-                                  ]))))
-                ])),
-            bottomNavigationBar: _buildBottomBar(context)));
+      child: Scaffold(
+        backgroundColor: theme.colorScheme.background,
+        appBar: AppBar(
+          elevation: 0,
+          backgroundColor: theme.colorScheme.background,
+          leading: Padding(
+            padding: EdgeInsets.only(left: 16.h),
+            child: CustomImageView(
+              imagePath: ImageConstant.imgAddAHeading1,
+              width: 32.h,
+              height: 32.h,
+            ),
+          ),
+          title: Text(
+            'Ngafe',
+            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          actions: [
+            IconButton(
+              icon: Icon(Icons.person_outline, color: theme.colorScheme.primary),
+              onPressed: () => onTapView(context),
+            ),
+            SizedBox(width: 8.h),
+          ],
+        ),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 8.v),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Search Bar
+              CustomSearchView(
+                hintText: 'Cari cafe, menu, lokasi...'.tr,
+                prefix: Icon(Icons.search, color: theme.colorScheme.primary),
+                contentPadding: EdgeInsets.symmetric(horizontal: 20.h, vertical: 12.v),
+                borderDecoration: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(24.h),
+                  borderSide: BorderSide(color: theme.colorScheme.primary.withOpacity(0.2)),
+                ),
+                fillColor: theme.colorScheme.surface.withOpacity(0.12),
+              ),
+              SizedBox(height: 24.v),
+              // Terakhir Dilihat
+              Text('Terakhir Dilihat', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              SizedBox(height: 12.v),
+              SizedBox(
+                height: 220.v,
+                child: BlocSelector<HomePageBloc, HomePageState, HomePageModel?>(
+                  selector: (state) => state.homePageModelObj,
+                  builder: (context, homePageModelObj) {
+                    final items = homePageModelObj?.recentordersItemList ?? [];
+                    return ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: items.length,
+                      separatorBuilder: (_, __) => SizedBox(width: 16.h),
+                      itemBuilder: (context, index) {
+                        final model = items[index];
+                        return GestureDetector(
+                          onTap: () {
+                            // Navigasi ke detail cafe
+                            NavigatorService.pushNamed(AppRoutes.detailPageTabContainerScreen);
+                          },
+                          child: RecentordersItemWidget(model),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: 32.v),
+              // Rekomendasi/Populer
+              Text('Rekomendasi untukmu', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              SizedBox(height: 12.v),
+              BlocSelector<HomePageBloc, HomePageState, HomePageModel?>(
+                selector: (state) => state.homePageModelObj,
+                builder: (context, homePageModelObj) {
+                  final items = homePageModelObj?.recentordersItemList ?? [];
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 16.v,
+                      crossAxisSpacing: 16.h,
+                      childAspectRatio: 0.75,
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      final model = items[index];
+                      return GestureDetector(
+                        onTap: () {
+                          // Navigasi ke detail cafe
+                          NavigatorService.pushNamed(AppRoutes.detailPageTabContainerScreen);
+                        },
+                        child: RecentordersItemWidget(model),
+                      );
+                    },
+                  );
+                },
+              ),
+              SizedBox(height: 32.v),
+              // Tambah Cafe
+              Center(
+                child: GestureDetector(
+                  onTap: () => onTapTxtTambahkandisini(context),
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Ingin menambahkan cafe baru? ',
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                        TextSpan(
+                          text: 'Tambah di sini',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 24.v),
+            ],
+          ),
+        ),
+        bottomNavigationBar: CustomBottomBar(onChanged: (BottomBarEnum type) {
+          Navigator.pushNamed(navigatorKey.currentContext!, getCurrentRoute(type));
+        }),
+      ),
+    );
   }
 
   /// Section Widget

@@ -39,7 +39,10 @@ class AddCafePageScreen extends StatelessWidget {
               SizedBox(height: 18.v),
               Container(
                 margin: EdgeInsets.symmetric(horizontal: 20.h),
-                decoration: AppDecoration.fillWhiteA,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.background,
+                  borderRadius: BorderRadius.circular(20.h),
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

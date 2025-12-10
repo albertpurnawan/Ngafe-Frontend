@@ -123,25 +123,43 @@ class CustomImageView extends StatelessWidget {
                 backgroundColor: Colors.grey.shade100,
               ),
             ),
-            errorWidget: (context, url, error) => Image.asset(
-              placeHolder,
-              height: height,
-              width: width,
-              fit: fit ?? BoxFit.cover,
-            ),
+            errorWidget: (context, url, error) => _imageMissingPlaceholder(),
           );
         case ImageType.png:
         default:
-          return Image.asset(
-            imagePath!,
-            height: height,
-            width: width,
-            fit: fit ?? BoxFit.cover,
-            color: color,
-          );
+          try {
+            return Image.asset(
+              imagePath!,
+              height: height,
+              width: width,
+              fit: fit ?? BoxFit.cover,
+              color: color,
+              errorBuilder: (context, error, stackTrace) => _imageMissingPlaceholder(),
+            );
+          } catch (e) {
+            return _imageMissingPlaceholder();
+          }
       }
     }
-    return SizedBox();
+    return _imageMissingPlaceholder();
+  }
+
+  Widget _imageMissingPlaceholder() {
+    return Container(
+      height: height,
+      width: width,
+      color: Colors.grey.shade200,
+      alignment: Alignment.center,
+      child: Text(
+        'Image Missing',
+        style: TextStyle(
+          color: Colors.redAccent,
+          fontWeight: FontWeight.bold,
+          fontSize: 14,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
   }
 }
 

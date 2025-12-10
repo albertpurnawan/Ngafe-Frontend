@@ -32,7 +32,8 @@ class ListPageThreeScreen extends StatelessWidget {
             appBar: _buildAppBar(context),
             body: Container(
                 width: double.maxFinite,
-                padding: EdgeInsets.symmetric(horizontal: 5.h),
+                padding: EdgeInsets.symmetric(horizontal: 9.h),
+                color: theme.colorScheme.background,
                 child: Column(children: [
                   SizedBox(height: 19.v),
                   Padding(

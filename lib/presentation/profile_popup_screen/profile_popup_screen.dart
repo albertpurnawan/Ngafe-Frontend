@@ -3,6 +3,7 @@ import 'models/profile_popup_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg_provider/flutter_svg_provider.dart' as fs;
 import 'package:ngafe/core/app_export.dart';
+import 'package:ngafe/theme/bloc/theme_bloc.dart';
 
 class ProfilePopupScreen extends StatelessWidget {
   const ProfilePopupScreen({Key? key})
@@ -171,6 +172,14 @@ class ProfilePopupScreen extends StatelessWidget {
                               color: appTheme.black900,
                             ),
                           ),
+                        ),
+                      ),
+                      // Tambahkan pengaturan theme
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                          padding: EdgeInsets.only(left: 29.h, top: 230.v, right: 20.h),
+                          child: _buildThemeSettings(context),
                         ),
                       ),
                       Align(
@@ -477,6 +486,35 @@ class ProfilePopupScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  // Tambahkan widget pengaturan theme
+  Widget _buildThemeSettings(BuildContext context) {
+    final themeOptions = [
+      {'label': 'Otomatis (Ikuti Sistem)', 'value': 'system'},
+      {'label': 'Terang', 'value': 'light'},
+      {'label': 'Gelap', 'value': 'dark'},
+    ];
+    final currentTheme = PrefUtils().getThemeData();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Tampilan Aplikasi', style: theme.textTheme.titleLarge),
+        SizedBox(height: 8.v),
+        DropdownButton<String>(
+          value: currentTheme == '' ? 'system' : currentTheme,
+          items: themeOptions.map((opt) => DropdownMenuItem<String>(
+            value: opt['value'],
+            child: Text(opt['label']!),
+          )).toList(),
+          onChanged: (val) {
+            if (val != null) {
+              context.read<ThemeBloc>().add(ThemeChangeEvent(themeType: val));
+            }
+          },
+        ),
+      ],
     );
   }
 }

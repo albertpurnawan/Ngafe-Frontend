@@ -45,7 +45,7 @@ class ResetPageScreen extends StatelessWidget {
                                   width: double.maxFinite,
                                   margin: EdgeInsets.only(bottom: 73.v),
                                   decoration: BoxDecoration(
-                                      color: appTheme.whiteA700,
+                                      color: theme.colorScheme.background,
                                       borderRadius:
                                           BorderRadius.circular(40.h)))),
                           Align(

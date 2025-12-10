@@ -77,7 +77,7 @@ class FavoritPageScreen extends StatelessWidget {
                   margin:
                       EdgeInsets.symmetric(horizontal: 15.h, vertical: 10.v),
                   decoration: BoxDecoration(
-                      color: appTheme.blueGray100,
+                      color: theme.colorScheme.secondaryContainer,
                       borderRadius: BorderRadius.circular(18.h))))
         ]);
   }

@@ -14,7 +14,9 @@ class FilterPopupDraweritem extends StatelessWidget {
         child: Container(
             width: 298.h,
             padding: EdgeInsets.symmetric(horizontal: 17.h, vertical: 23.v),
-            decoration: AppDecoration.fillBlueGray,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.secondaryContainer,
+            ),
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Align(

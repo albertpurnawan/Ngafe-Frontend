@@ -27,6 +27,7 @@ class WishlistPageOneContainerScreen extends StatelessWidget {
         WishlistPageOneContainerState>(builder: (context, state) {
       return SafeArea(
           child: Scaffold(
+              backgroundColor: theme.colorScheme.background,
               body: Navigator(
                   key: navigatorKey,
                   initialRoute: AppRoutes.wishlistPageOnePage,

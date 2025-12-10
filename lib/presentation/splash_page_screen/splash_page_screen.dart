@@ -17,29 +17,76 @@ class SplashPageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SplashPageBloc, SplashPageState>(
-        builder: (context, state) {
-      return SafeArea(
+      builder: (context, state) {
+        return SafeArea(
           child: Scaffold(
-              extendBody: true,
-              extendBodyBehindAppBar: true,
-              body: Container(
-                  width: SizeUtils.width,
-                  height: SizeUtils.height,
-                  decoration: BoxDecoration(
-                      color: appTheme.whiteA700,
-                      image: DecorationImage(
-                          image: AssetImage(ImageConstant.imgSplashPage),
-                          fit: BoxFit.cover)),
-                  child: Container(
-                      width: double.maxFinite,
-                      padding: EdgeInsets.symmetric(horizontal: 26.h),
-                      child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SizedBox(height: 5.v),
-                            _buildSplashPageTwo(context)
-                          ])))));
-    });
+            extendBody: true,
+            extendBodyBehindAppBar: true,
+            body: Container(
+              width: SizeUtils.width,
+              height: SizeUtils.height,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    theme.colorScheme.primary.withOpacity(0.95),
+                    theme.colorScheme.background,
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
+              ),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 180.h,
+                      height: 180.h,
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surface.withOpacity(0.15),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: theme.colorScheme.onBackground.withOpacity(0.08),
+                            blurRadius: 24,
+                            offset: Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: CustomImageView(
+                          imagePath: ImageConstant.imgAddAHeading1,
+                          height: 120.h,
+                          width: 120.h,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 32.v),
+                    Text(
+                      'Ngafe',
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onBackground,
+                        letterSpacing: 2,
+                      ),
+                    ),
+                    SizedBox(height: 12.v),
+                    Text(
+                      'Temukan & Nikmati Cafe Favoritmu',
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: theme.colorScheme.onBackground.withOpacity(0.7),
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   /// Section Widget

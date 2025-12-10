@@ -33,6 +33,7 @@ class ListPageTwoScreen extends StatelessWidget {
             body: Container(
                 width: double.maxFinite,
                 padding: EdgeInsets.symmetric(horizontal: 9.h),
+                color: theme.colorScheme.background,
                 child: Column(children: [
                   SizedBox(height: 19.v),
                   Padding(

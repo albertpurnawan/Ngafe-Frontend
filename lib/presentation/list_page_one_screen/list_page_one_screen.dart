@@ -33,6 +33,7 @@ class ListPageOneScreen extends StatelessWidget {
             body: Container(
                 width: double.maxFinite,
                 padding: EdgeInsets.symmetric(horizontal: 9.h, vertical: 19.v),
+                color: theme.colorScheme.background,
                 child: Column(children: [
                   Padding(
                       padding: EdgeInsets.only(left: 13.h, right: 6.h),
@@ -75,7 +76,7 @@ class ListPageOneScreen extends StatelessWidget {
                   margin:
                       EdgeInsets.symmetric(horizontal: 15.h, vertical: 10.v),
                   decoration: BoxDecoration(
-                      color: appTheme.blueGray100,
+                      color: theme.colorScheme.onPrimaryContainer,
                       borderRadius: BorderRadius.circular(18.h))))
         ]);
   }
